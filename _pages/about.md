@@ -21,7 +21,7 @@ I am Ling Lin, a Ph.D. candidate at the University of Science and Technology of 
 
 🔥 News
 ======
-* 2026.12 🎉 Our paper [Eq-TGS](https://openreview.net/forum?id=Gd4bzcOA4K) has been accepted to **AAAI ’27**. Congratulations to Yaoxing!
+* 2026.12 🎉 Our paper has been accepted to **AAAI ’27**. Congratulations to Yaoxing!
 * 2026.05 ✈️ Awarded the CSC Scholarship to visit the National University of Singapore (NUS) as a joint Ph.D. student.
 * 2026.01 🎉 One first-authored paper has been accepted by **IEEE TNNLS** (<font color=orange>CCF-B</font>, IF=8.9)
 * 2024.09 🧑‍🎓 Started Ph.D. journey at USTC.
@@ -43,7 +43,7 @@ I am Ling Lin, a Ph.D. candidate at the University of Science and Technology of 
 * <span style="background-color: #03228D; color: white; font-size: 14px; padding: 1px 4px; white-space: nowrap;">arXiv 2026</span> **Ling Lin**, Yang Bai, Heng Su, Congcong Zhu, Yaoxing Wang, Yang Zhou, Huazhu Fu, Jingrun Chen. [OODBench: Out-of-Distribution Benchmark for Large Vision-Language Models](https://arxiv.org/abs/2602.18094). arXiv preprint arXiv:2602.18094, 2026.
 
 ## Conference Publications:
-* <span style="background-color: #03228D; color: white; font-size: 14px; padding: 1px 4px; white-space: nowrap;">AAAI 2027</span> Yaoxing Wang, Chenxu Gu, Yuheng Li, **Ling Lin**, Shan Gao. [Eq-TGS: Equilibrium-Aware Gaussian Splatting for Thermal Temporal Extrapolation](https://openreview.net/forum?id=Gd4bzcOA4K). AAAI Conference on Artificial Intelligence (AAAI), 2027. (Accepted)
+* <span style="background-color: #03228D; color: white; font-size: 14px; padding: 1px 4px; white-space: nowrap;">AAAI 2027</span> (<font color=red>CCF-A</font>) Yaoxing Wang, Chenxu Gu, Yuheng Li, **Ling Lin**, Shan Gao. [Eq-TGS: Equilibrium-Aware Gaussian Splatting for Thermal Temporal Extrapolation](https://openreview.net/forum?id=Gd4bzcOA4K). AAAI Conference on Artificial Intelligence (AAAI), 2027.
 * <span style="background-color: #03228D; color: white; font-size: 14px; padding: 1px 4px; white-space: nowrap;">ICASSP 2024</span> (<font color=orange>CCF-B</font>) **Ling Lin**, Congcong Zhu<sup>†</sup>, Lin Zhou, Jingrun Chen. [Toward quantifiable face age transformation](https://ieeexplore.ieee.org/abstract/document/10448304). In Proceedings of IEEE International Conference on Acoustics,Speech and Signal Processing (ICASSP), 2024.
 * <span style="background-color: #03228D; color: white; font-size: 14px; padding: 1px 4px; white-space: nowrap;">ICASSP 2024</span> (<font color=orange>CCF-B</font>) Yaoxing Wang, Qian Yu, **Ling Lin**, Zhendong Li, Hao Liu. [Language-driven ordinal learning for imbalanced head pose estimation](https://ieeexplore.ieee.org/abstract/document/10448404/). In Proceedings of IEEE International Conference on Acoustics,Speech and Signal Processing (ICASSP), 2024.
 * <span style="background-color: #03228D; color: white; font-size: 14px; padding: 1px 4px; white-space: nowrap;">ICME 2023</span> (<font color=orange>CCF-B</font>) Mei Ma<sup><font size=4>* </font></sup>, **Ling Lin**<sup><font size=4>*</font></sup>, Heng Wang<sup>†</sup>, Zhendong Li<sup>†</sup>, Hao Liu. [Cross-modality fourier feature for medical image synthesis](https://ieeexplore.ieee.org/abstract/document/10219611). In Proceedings of IEEE International Conference on Multimedia& Expo (ICME), 2023. (<font color=red>Oral</font>)
