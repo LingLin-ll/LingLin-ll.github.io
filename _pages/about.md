@@ -32,7 +32,57 @@ I am Ling Lin, a Ph.D. candidate at the University of Science and Technology of 
 
 📖 Publications
 ======
-[![Google Scholar total citations](https://img.shields.io/endpoint?url=https%3A%2F%2Fgoogle-scholar-badge.vercel.app%2Fcitations%3Fuser%3DIk3Y1h0AAAAJ&style=flat&label=Google%20Scholar%20Citations&color=03228D&cacheSeconds=3600)](https://scholar.google.com/citations?user=Ik3Y1h0AAAAJ&hl=en "View my Google Scholar profile; citation counts update automatically with caching.")
+<div style="margin: 0 0 1em;">
+  <a href="https://scholar.google.com/citations?user=Ik3Y1h0AAAAJ&amp;hl=en" style="display: inline-flex; overflow: hidden; border-radius: 3px; font: 11px/20px Verdana, sans-serif; color: white; text-decoration: none; vertical-align: middle;" title="View my Google Scholar profile">
+    <span style="background: #555; padding: 0 6px;">Google Scholar Citations</span><span id="scholar-citation-count" style="background: #03228D; padding: 0 7px;" aria-live="polite">44</span>
+  </a>
+  <small id="scholar-citation-updated" style="display: block; margin-top: 4px; color: #777; font-size: 11px;">Last verified: 2026-12-08</small>
+</div>
+<script>
+(function () {
+  var cacheKey = 'linglin-scholar-citations-v1';
+  var displayedAt = Date.parse('2026-12-08');
+  function display(data) {
+    var date = Date.parse(data.updated_at);
+    if (data.scholar_id !== 'Ik3Y1h0AAAAJ' || !Number.isSafeInteger(data.total_citations) || data.total_citations < 0 || !Number.isFinite(date)) {
+      throw new Error('Invalid citation data');
+    }
+    if (date < displayedAt) return;
+    displayedAt = date;
+    document.getElementById('scholar-citation-count').textContent = data.total_citations.toLocaleString('en-US');
+    var label = data.updated_at.length === 10 ? data.updated_at : new Date(date).toLocaleString('en-GB', {timeZone: 'Asia/Singapore', year: 'numeric', month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit'}) + ' (UTC+8)';
+    document.getElementById('scholar-citation-updated').textContent = 'Last verified: ' + label;
+    try { localStorage.setItem(cacheKey, JSON.stringify(data)); } catch (_) {}
+  }
+  try {
+    var cached = localStorage.getItem(cacheKey);
+    if (cached) display(JSON.parse(cached));
+  } catch (_) {}
+  async function refresh() {
+    // Read the repository directly: automated commits need not rebuild GitHub Pages.
+    var sources = [
+      'https://raw.githubusercontent.com/LingLin-ll/LingLin-ll.github.io/master/assets/data/scholar-citations.json',
+      '/assets/data/scholar-citations.json'
+    ];
+    for (var source of sources) {
+      var controller = new AbortController();
+      var timeout = setTimeout(function () { controller.abort(); }, 10000);
+      try {
+        var response = await fetch(source + '?hour=' + Math.floor(Date.now() / 3600000), {cache: 'no-store', signal: controller.signal});
+        if (!response.ok) throw new Error('Citation data unavailable');
+        display(await response.json());
+        return;
+      } catch (_) {
+        // Retain the last verified number and date when a request fails.
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+  }
+  refresh();
+  setInterval(refresh, 3600000);
+})();
+</script>
 
 (*: Equal contribution, †: Corresponding author )
 
