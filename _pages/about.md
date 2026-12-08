@@ -49,6 +49,7 @@ I am Ling Lin, a Ph.D. candidate at the University of Science and Technology of 
     }
     if (date < displayedAt) return;
     displayedAt = date;
+    document.getElementById('scholar-citation-count').title = 'Verified citation data loaded from repository cache';
     document.getElementById('scholar-citation-count').textContent = data.total_citations.toLocaleString('en-US');
     var label = data.updated_at.length === 10 ? data.updated_at : new Date(date).toLocaleString('en-GB', {timeZone: 'Asia/Singapore', year: 'numeric', month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit'}) + ' (UTC+8)';
     document.getElementById('scholar-citation-updated').textContent = 'Last verified: ' + label;
@@ -59,7 +60,7 @@ I am Ling Lin, a Ph.D. candidate at the University of Science and Technology of 
     if (cached) display(JSON.parse(cached));
   } catch (_) {}
   async function refresh() {
-    // Read the repository directly: automated commits need not rebuild GitHub Pages.
+    /* Read repository data without requiring a GitHub Pages rebuild. */
     var sources = [
       'https://raw.githubusercontent.com/LingLin-ll/LingLin-ll.github.io/master/assets/data/scholar-citations.json',
       '/assets/data/scholar-citations.json'
@@ -73,7 +74,7 @@ I am Ling Lin, a Ph.D. candidate at the University of Science and Technology of 
         display(await response.json());
         return;
       } catch (_) {
-        // Retain the last verified number and date when a request fails.
+        /* Retain the last verified number and date when a request fails. */
       } finally {
         clearTimeout(timeout);
       }
@@ -94,24 +95,3 @@ I am Ling Lin, a Ph.D. candidate at the University of Science and Technology of 
 
 ## Conference Publications:
 * <span style="background-color: #03228D; color: white; font-size: 14px; padding: 1px 4px; white-space: nowrap;">AAAI 2027</span> (<font color=red>CCF-A</font>) Yaoxing Wang, Chenxu Gu, Yuheng Li, **Ling Lin**, Shan Gao. [Eq-TGS: Equilibrium-Aware Gaussian Splatting for Thermal Temporal Extrapolation](https://openreview.net/forum?id=Gd4bzcOA4K). AAAI Conference on Artificial Intelligence (AAAI), 2027.
-* <span style="background-color: #03228D; color: white; font-size: 14px; padding: 1px 4px; white-space: nowrap;">ICASSP 2024</span> (<font color=orange>CCF-B</font>) **Ling Lin**, Congcong Zhu<sup>†</sup>, Lin Zhou, Jingrun Chen. [Toward quantifiable face age transformation](https://ieeexplore.ieee.org/abstract/document/10448304). In Proceedings of IEEE International Conference on Acoustics,Speech and Signal Processing (ICASSP), 2024.
-* <span style="background-color: #03228D; color: white; font-size: 14px; padding: 1px 4px; white-space: nowrap;">ICASSP 2024</span> (<font color=orange>CCF-B</font>) Yaoxing Wang, Qian Yu, **Ling Lin**, Zhendong Li, Hao Liu. [Language-driven ordinal learning for imbalanced head pose estimation](https://ieeexplore.ieee.org/abstract/document/10448404/). In Proceedings of IEEE International Conference on Acoustics,Speech and Signal Processing (ICASSP), 2024.
-* <span style="background-color: #03228D; color: white; font-size: 14px; padding: 1px 4px; white-space: nowrap;">ICME 2023</span> (<font color=orange>CCF-B</font>) Mei Ma<sup><font size=4>* </font></sup>, **Ling Lin**<sup><font size=4>*</font></sup>, Heng Wang<sup>†</sup>, Zhendong Li<sup>†</sup>, Hao Liu. [Cross-modality fourier feature for medical image synthesis](https://ieeexplore.ieee.org/abstract/document/10219611). In Proceedings of IEEE International Conference on Multimedia& Expo (ICME), 2023. (<font color=red>Oral</font>)
-
-## Journal Publications:
-* <span style="background-color: #03228D; color: white; font-size: 14px; padding: 1px 4px; white-space: nowrap;">TNNLS 2026</span> (<font color=orange>CCF-B</font>) **Ling Lin**<sup><font size=4>* </font></sup>, Yaoxing Wang<sup><font size=4>*</font></sup>, Congcong Zhu<sup>†</sup>, Jingrun Chen. 
-[A2Net: Affiliation Alignment Networks for Whole-Body Pose Estimation with Vision-Language Models](https://ieeexplore.ieee.org/document/11373586). In Proceedings of IEEE Transactions on Neural Networks and Learning Systems (TNNLS), 2026.
-* <span style="background-color: #03228D; color: white; font-size: 14px; padding: 1px 4px; white-space: nowrap;">TCSVT 2024</span> (<font color=orange>CCF-B</font>) **Ling Lin**<sup><font size=4>* </font></sup>, Tao Wang<sup><font size=4>*</font></sup>, Hao Liu, Congcong Zhu<sup>†</sup>, Jingrun Chen. [Toward Quantifiable Face Age Transformation Under Attribute Unbias](https://ieeexplore.ieee.org/abstract/document/10583942). In Proceedings of IEEE Transactions on Circuits and Systems for Video Technology (TCSVT), 2024.
-* <span style="background-color: #03228D; color: white; font-size: 14px; padding: 1px 4px; white-space: nowrap;">TIP 2024</span> (<font color=red>CCF-A</font>) **Ling Lin**, Hao Liu<sup>†</sup>, Jinqiao Liang, Zhendong Li, Jiao Feng, Hu Han. [Consensus-Agent Deep Reinforcement Learning for Face Aging](https://ieeexplore.ieee.org/abstract/document/10458950). In Proceedings of IEEE Transactions on Image Processing (TIP), 2024.
-
-🥇 Honors and Awards
-======
-* 2026.09 Doctoral First-Class Academic Scholarship, (博士一等学业奖学金), USTC
-* 2025.10 Doctoral First-Class Academic Scholarship, (博士一等学业奖学金), USTC
-* 2024.10 Doctoral First-Class Academic Scholarship, (博士一等学业奖学金), USTC
-
-<!--Academic Service
-======
-* Conference Reviewers: 
-* Journal Reviewers: TMM -->
-
