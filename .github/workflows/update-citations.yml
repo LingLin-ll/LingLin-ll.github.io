@@ -1,0 +1,103 @@
+name: Update Scholar citations
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scholar-citations
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - name: Fetch Google Scholar and preserve the last successful result
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import datetime
+          import json
+          import os
+          import re
+          import urllib.request
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class ScholarStats(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.in_table = False
+                  self.in_cell = False
+                  self.cells = []
+                  self.current = ''
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == 'table' and attrs.get('id') == 'gsc_rsb_st':
+                      self.in_table = True
+                  if self.in_table and tag == 'td' and 'gsc_rsb_std' in attrs.get('class', '').split():
+                      self.in_cell = True
+                      self.current = ''
+
+              def handle_data(self, data):
+                  if self.in_cell:
+                      self.current += data
+
+              def handle_endtag(self, tag):
+                  if tag == 'td' and self.in_cell:
+                      self.cells.append(self.current.strip())
+                      self.in_cell = False
+                  if tag == 'table':
+                      self.in_table = False
+
+          url = 'https://scholar.google.com/citations?user=Ik3Y1h0AAAAJ&hl=en'
+          path = Path('assets/data/scholar-citations.json')
+          try:
+              request = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'en-US,en;q=0.9'})
+              with urllib.request.urlopen(request, timeout=45) as response:
+                  html = response.read().decode('utf-8')
+              parser = ScholarStats()
+              parser.feed(html)
+              if len(parser.cells) < 6 or not re.fullmatch(r'[0-9][0-9,]*', parser.cells[0]):
+                  raise ValueError('Scholar statistics missing or invalid (possibly a blocked request)')
+              count = int(parser.cells[0].replace(',', ''))
+              result = {
+                  'scholar_id': 'Ik3Y1h0AAAAJ',
+                  'total_citations': count,
+                  'updated_at': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
+                  'source': url
+              }
+              path.parent.mkdir(parents=True, exist_ok=True)
+              temporary = path.with_suffix('.tmp')
+              temporary.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+              temporary.replace(path)
+              summary = f'Successfully fetched **{count}** citations from Google Scholar.\n'
+          except Exception as error:
+              summary = f'Fetch failed: {error}. The last successful data and timestamp were preserved.\n'
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as stream:
+                  stream.write(summary)
+              raise
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as stream:
+              stream.write(summary)
+          PY
+      - name: Save citation data in this repository
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/data/scholar-citations.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m "Update Google Scholar citation data"
+          git pull --rebase origin master
+          git push origin HEAD:master
